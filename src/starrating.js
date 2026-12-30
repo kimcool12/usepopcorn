@@ -48,7 +48,7 @@ function Star({
   onHoverout,
   onhoverin,
   color = "#fcc419",
-  size = 48,
+  size = 24,
 }) {
   const starStyle = {
     width: `${size}px`,
