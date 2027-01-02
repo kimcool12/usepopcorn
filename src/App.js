@@ -7,7 +7,7 @@ const average = (arr) =>
 const KEY = "22855976";
 
 export default function App() {
-  const [query, setQuery] = useState("Dune");
+  const [query, setQuery] = useState("");
   const [movies, setMovies] = useState([]);
   const [watched, setWatched] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -59,9 +59,13 @@ export default function App() {
           if (data.Response === "False") throw new Error("Movie not found");
 
           setMovies(data.Search || []);
+          setError("");
         } catch (err) {
           setMovies([]);
-          setError(err.message);
+
+          if (err.name !== "AbortError") {
+            setError(err.message);
+          }
         } finally {
           setIsLoading(false);
         }
